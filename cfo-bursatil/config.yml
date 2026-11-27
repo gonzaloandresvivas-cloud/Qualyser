@@ -1,0 +1,35 @@
+# Configuración del CFO Bursátil.
+# Este archivo NO debe contener datos sensibles (montos, claves, costos):
+# esos van como secrets de GitHub (ver README.md).
+
+perfil:
+  riesgo: moderado            # conservador | moderado | agresivo
+  horizonte: largo plazo      # corto plazo (trading) | mediano plazo | largo plazo
+  moneda_base: USD MEP        # moneda en la que medimos el resultado
+  objetivo: "Preservar capital en dólares y crecer por encima de la inflación"
+
+# Reglas que el CFO debe respetar siempre al recomendar.
+reglas:
+  - "Ningún activo individual puede superar el 20% de la cartera."
+  - "Stop-loss orientativo del 12% bajo el precio promedio de compra."
+  - "Mantener al menos 5% de la cartera en liquidez (pesos o dólares)."
+
+# Temas de mercado que querés que siempre releve, además de tus posiciones.
+seguimiento:
+  - "S&P 500, Nasdaq, Merval (en USD), riesgo país"
+  - "Dólar oficial, MEP y CCL; brecha"
+  - "Tasa de plazo fijo / caución y bonos soberanos en USD (AL30, GD30)"
+  - "Decisiones de la Fed y del BCRA, datos de inflación"
+
+ppi:
+  # Plazo de liquidación para precios históricos (desde 2024 el estándar es A-24HS).
+  liquidacion: A-24HS
+  # Si tenés más de una cuenta comitente, poné el número acá (o en el secret PPI_ACCOUNT).
+  cuenta: ""
+
+claude:
+  modelo: claude-opus-5-5
+  esfuerzo_informe: high
+  esfuerzo_chat: medium
+  busquedas_web_informe: 8
+  busquedas_web_chat: 4

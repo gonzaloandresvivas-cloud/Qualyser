@@ -1,0 +1,40 @@
+name: CFO Bursátil - chat Telegram
+
+on:
+  schedule:
+    # Revisa el chat cada 15 minutos entre las 09:00 y las 20:59 hora Argentina, todos los días
+    - cron: "*/15 12-23 * * *"
+  workflow_dispatch: {}
+
+concurrency:
+  group: cfo-bursatil-chat
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  chat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: cfo-bursatil
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: cfo-bursatil/requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Responder mensajes
+        run: python cfo.py chat
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PPI_API_KEY: ${{ secrets.PPI_API_KEY }}
+          PPI_API_SECRET: ${{ secrets.PPI_API_SECRET }}
+          PPI_ACCOUNT: ${{ secrets.PPI_ACCOUNT }}
+          CARTERA_COSTOS: ${{ secrets.CARTERA_COSTOS }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

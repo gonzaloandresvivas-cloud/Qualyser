@@ -1,0 +1,13 @@
+{
+ "fecha": "ejemplo",
+ "liquidez": [
+  {"moneda": "Pesos", "liquidacion": "INMEDIATA", "monto": 850000},
+  {"moneda": "Dolar MEP", "liquidacion": "INMEDIATA", "monto": 1200}
+ ],
+ "valuacion_total_posiciones": 21500000,
+ "posiciones": [
+  {"ticker": "GGAL", "descripcion": "Grupo Financiero Galicia", "grupo": "ACCIONES", "cantidad": 1000, "precio": 6500, "valuacion": 6500000, "moneda": "ARS", "precio_promedio_compra": 4800, "resultado_pct": 35.42, "peso_pct": 30.23},
+  {"ticker": "SPY", "descripcion": "CEDEAR SPDR S&P 500", "grupo": "CEDEARS", "cantidad": 300, "precio": 32000, "valuacion": 9600000, "moneda": "ARS", "peso_pct": 44.65},
+  {"ticker": "AL30", "descripcion": "Bono Rep. Argentina USD 2030", "grupo": "BONOS", "cantidad": 6000, "precio": 900, "valuacion": 5400000, "moneda": "ARS", "peso_pct": 25.12}
+ ]
+}
